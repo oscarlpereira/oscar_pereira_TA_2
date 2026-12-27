@@ -173,7 +173,7 @@
 
     <TextView
         android:id="@+id/ettotalComida"
-        android:layout_width="56dp"
+        android:layout_width="75dp"
         android:layout_height="21dp"
         android:layout_marginStart="28dp"
         android:layout_marginTop="108dp"
@@ -184,7 +184,7 @@
 
     <TextView
         android:id="@+id/tvTotalPropina"
-        android:layout_width="56dp"
+        android:layout_width="75dp"
         android:layout_height="21dp"
         android:layout_marginStart="28dp"
         android:layout_marginTop="8dp"
@@ -195,7 +195,7 @@
 
     <TextView
         android:id="@+id/tvTotales"
-        android:layout_width="56dp"
+        android:layout_width="75dp"
         android:layout_height="21dp"
         android:layout_marginStart="28dp"
         android:layout_marginTop="8dp"

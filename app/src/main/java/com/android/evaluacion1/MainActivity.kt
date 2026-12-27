@@ -10,6 +10,7 @@ import androidx.core.view.ViewCompat
 import androidx.core.widget.doAfterTextChanged
 import androidx.core.view.WindowInsetsCompat
 import java.util.Locale
+import java.text.NumberFormat
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -42,7 +43,11 @@ class MainActivity : AppCompatActivity() {
             cuenta.aceptaPropina = switchPropina.isChecked
             cuenta.agregarItem(pastelChoclo, cantidadPastel)
             cuenta.agregarItem(cazuela, cantidadCazuela)
-            fun formatear (monto:Int) = "$" + "%,d".format(Locale.forLanguageTag("es-CL"),monto)
+            fun formatear (monto:Int): String {
+                val formato = NumberFormat.getCurrencyInstance(Locale.forLanguageTag("es-CL"))
+                formato.maximumFractionDigits = 0  // el peso chileno no usa decimales
+                return formato.format(monto)
+            }
             montoPastel.text = formatear(ItemMesa(pastelChoclo, cantidadPastel).calcularSubtotal())
             montoCazuela.text = formatear(ItemMesa(cazuela, cantidadCazuela).calcularSubtotal())
             ettotalComida.text = formatear(cuenta.calcularTotalSinPropina())
